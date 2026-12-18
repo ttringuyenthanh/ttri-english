@@ -1,0 +1,272 @@
+/* =========================================================
+   DỮ LIỆU BÀI HỌC – muốn thêm từ/câu, chỉ cần sửa file này.
+   ========================================================= */
+
+/* Từ vựng: [từ, loại từ, nghĩa, câu ví dụ, dịch câu ví dụ, chủ đề]
+   Chủ đề: "office" (văn phòng) | "street" (đường phố) */
+const RAW_VOCAB = [
+  // ---------- VĂN PHÒNG ----------
+  ["deadline", "n", "hạn chót", "The deadline for this report is Friday.", "Hạn chót của báo cáo này là thứ Sáu.", "office"],
+  ["meeting", "n", "cuộc họp", "Let's have a quick meeting at 2 p.m.", "Mình họp nhanh lúc 2 giờ chiều nhé.", "office"],
+  ["schedule", "n/v", "lịch trình; lên lịch", "Can we schedule a call for tomorrow?", "Mình lên lịch một cuộc gọi vào ngày mai được không?", "office"],
+  ["agenda", "n", "chương trình họp", "I'll send the agenda before the meeting.", "Tôi sẽ gửi chương trình họp trước buổi họp.", "office"],
+  ["colleague", "n", "đồng nghiệp", "My colleague will help you with this.", "Đồng nghiệp của tôi sẽ giúp bạn việc này.", "office"],
+  ["report", "n/v", "báo cáo", "Please send me the weekly report.", "Vui lòng gửi tôi báo cáo tuần.", "office"],
+  ["presentation", "n", "bài thuyết trình", "She gave a great presentation today.", "Hôm nay cô ấy thuyết trình rất hay.", "office"],
+  ["proposal", "n", "bản đề xuất", "We need to finish the proposal by Monday.", "Chúng ta cần hoàn thành bản đề xuất trước thứ Hai.", "office"],
+  ["budget", "n", "ngân sách", "The project is over budget.", "Dự án đang vượt ngân sách.", "office"],
+  ["client", "n", "khách hàng", "The client wants a demo next week.", "Khách hàng muốn xem demo vào tuần sau.", "office"],
+  ["invoice", "n", "hóa đơn (gửi khách hàng)", "I'll send the invoice today.", "Tôi sẽ gửi hóa đơn trong hôm nay.", "office"],
+  ["contract", "n", "hợp đồng", "Have they signed the contract yet?", "Họ đã ký hợp đồng chưa?", "office"],
+  ["approve", "v", "phê duyệt", "The manager approved my request.", "Quản lý đã duyệt yêu cầu của tôi.", "office"],
+  ["postpone", "v", "hoãn lại", "The meeting has been postponed to Thursday.", "Cuộc họp đã được hoãn sang thứ Năm.", "office"],
+  ["reschedule", "v", "dời lịch", "Can we reschedule to next Monday?", "Mình dời lịch sang thứ Hai tuần sau được không?", "office"],
+  ["follow up", "phr v", "liên hệ lại, theo dõi tiếp", "I'll follow up with the client tomorrow.", "Ngày mai tôi sẽ liên hệ lại với khách hàng.", "office"],
+  ["priority", "n", "việc ưu tiên", "This task is our top priority.", "Việc này là ưu tiên hàng đầu của chúng ta.", "office"],
+  ["feedback", "n", "góp ý, phản hồi", "Thanks for your feedback.", "Cảm ơn góp ý của bạn.", "office"],
+  ["update", "n/v", "cập nhật", "Any update on the issue?", "Vấn đề đó có cập nhật gì chưa?", "office"],
+  ["attachment", "n", "tệp đính kèm", "Please see the attachment.", "Vui lòng xem tệp đính kèm.", "office"],
+  ["remind", "v", "nhắc", "Can you remind me at 3 o'clock?", "Bạn nhắc tôi lúc 3 giờ được không?", "office"],
+  ["confirm", "v", "xác nhận", "Please confirm your attendance.", "Vui lòng xác nhận bạn có tham dự.", "office"],
+  ["available", "adj", "rảnh, có thời gian", "Are you available this afternoon?", "Chiều nay bạn rảnh không?", "office"],
+  ["assign", "v", "giao (việc)", "I assigned this task to Nam.", "Tôi đã giao việc này cho Nam.", "office"],
+  ["negotiate", "v", "đàm phán", "We need to negotiate the price.", "Chúng ta cần đàm phán giá.", "office"],
+  ["estimate", "n/v", "ước tính", "Can you give me a rough estimate?", "Bạn ước tính sơ bộ cho tôi được không?", "office"],
+  ["requirement", "n", "yêu cầu", "Let's review the requirements again.", "Mình xem lại các yêu cầu lần nữa nhé.", "office"],
+  ["issue", "n", "vấn đề, sự cố", "We found an issue in the system.", "Chúng tôi phát hiện một sự cố trong hệ thống.", "office"],
+  ["solution", "n", "giải pháp", "Let's find a solution together.", "Cùng nhau tìm giải pháp nhé.", "office"],
+  ["review", "v/n", "xem lại, rà soát", "Could you review my document?", "Bạn xem giúp tài liệu của tôi được không?", "office"],
+  ["submit", "v", "nộp, gửi", "Please submit your timesheet by Friday.", "Vui lòng nộp bảng chấm công trước thứ Sáu.", "office"],
+  ["draft", "n", "bản nháp", "Here is the first draft of the email.", "Đây là bản nháp đầu tiên của email.", "office"],
+  ["summary", "n", "bản tóm tắt", "Can you write a short summary?", "Bạn viết giúp một bản tóm tắt ngắn nhé?", "office"],
+  ["target", "n", "mục tiêu, chỉ tiêu", "We hit our sales target this month.", "Tháng này chúng ta đạt chỉ tiêu doanh số.", "office"],
+  ["workload", "n", "khối lượng công việc", "My workload is heavy this week.", "Tuần này tôi nhiều việc.", "office"],
+  ["overtime", "n", "làm thêm giờ", "I worked overtime last night.", "Tối qua tôi làm thêm giờ.", "office"],
+  ["day off", "n", "ngày nghỉ", "I'm taking a day off on Friday.", "Thứ Sáu tôi xin nghỉ một ngày.", "office"],
+  ["promotion", "n", "sự thăng chức", "Congratulations on your promotion!", "Chúc mừng bạn được thăng chức!", "office"],
+  ["interview", "n", "buổi phỏng vấn", "I have a job interview tomorrow.", "Ngày mai tôi có buổi phỏng vấn xin việc.", "office"],
+  ["salary", "n", "lương", "The salary is paid monthly.", "Lương được trả hàng tháng.", "office"],
+  ["department", "n", "phòng ban", "Which department do you work in?", "Bạn làm ở phòng ban nào?", "office"],
+  ["brainstorm", "v", "cùng nghĩ ý tưởng", "Let's brainstorm some ideas.", "Cùng nghĩ vài ý tưởng nhé.", "office"],
+  ["handover", "n", "sự bàn giao", "We'll do the handover next week.", "Tuần sau chúng ta sẽ bàn giao.", "office"],
+  ["urgent", "adj", "gấp, khẩn cấp", "Sorry, this is urgent.", "Xin lỗi, việc này gấp.", "office"],
+  ["on track", "phr", "đúng tiến độ", "The project is on track.", "Dự án đang đúng tiến độ.", "office"],
+  ["behind schedule", "phr", "chậm tiến độ", "We're a bit behind schedule.", "Chúng ta hơi chậm tiến độ.", "office"],
+  ["in charge of", "phr", "phụ trách", "Who is in charge of this project?", "Ai phụ trách dự án này?", "office"],
+  ["sign off", "phr v", "chốt, ký duyệt", "The client signed off on the design.", "Khách hàng đã chốt thiết kế.", "office"],
+  ["out of office", "phr", "vắng mặt (không ở công ty)", "I'll be out of office until Monday.", "Tôi sẽ vắng mặt đến thứ Hai.", "office"],
+
+  // ---------- ĐƯỜNG PHỐ ----------
+  ["directions", "n", "đường đi, chỉ dẫn đường", "Can you give me directions to the station?", "Bạn chỉ đường giúp tôi đến nhà ga được không?", "street"],
+  ["intersection", "n", "ngã tư", "Turn right at the next intersection.", "Rẽ phải ở ngã tư tiếp theo.", "street"],
+  ["crosswalk", "n", "vạch qua đường", "Cross the street at the crosswalk.", "Hãy qua đường ở vạch dành cho người đi bộ.", "street"],
+  ["traffic jam", "n", "kẹt xe", "Sorry I'm late, there was a traffic jam.", "Xin lỗi tôi đến trễ, bị kẹt xe.", "street"],
+  ["sidewalk", "n", "vỉa hè", "Please walk on the sidewalk.", "Làm ơn đi trên vỉa hè.", "street"],
+  ["block", "n", "dãy nhà (giữa hai ngã tư)", "It's two blocks from here.", "Cách đây hai dãy nhà.", "street"],
+  ["go straight", "phr", "đi thẳng", "Go straight for about 100 meters.", "Đi thẳng khoảng 100 mét.", "street"],
+  ["U-turn", "n", "quay đầu xe", "Can you make a U-turn here?", "Anh quay đầu xe ở đây được không?", "street"],
+  ["corner", "n", "góc đường", "The shop is on the corner.", "Cửa hàng ở góc đường.", "street"],
+  ["opposite", "prep", "đối diện", "The bank is opposite the park.", "Ngân hàng ở đối diện công viên.", "street"],
+  ["bus stop", "n", "trạm xe buýt", "Where is the nearest bus stop?", "Trạm xe buýt gần nhất ở đâu?", "street"],
+  ["fare", "n", "giá vé, tiền xe", "How much is the fare to the airport?", "Tiền xe ra sân bay bao nhiêu?", "street"],
+  ["ride", "n", "chuyến xe", "I'll book a ride.", "Tôi sẽ đặt xe.", "street"],
+  ["pick up", "phr v", "đón (ai); lấy (đồ)", "I'll pick you up at 7.", "Tôi sẽ đón bạn lúc 7 giờ.", "street"],
+  ["drop off", "phr v", "cho xuống xe, thả xuống", "Can you drop me off here?", "Cho tôi xuống đây được không?", "street"],
+  ["on the way", "phr", "đang trên đường đến", "I'm on the way!", "Tôi đang trên đường tới!", "street"],
+  ["receipt", "n", "biên lai, hóa đơn", "Can I have a receipt, please?", "Cho tôi xin hóa đơn nhé.", "street"],
+  ["change", "n", "tiền thối lại", "Keep the change.", "Khỏi thối lại.", "street"],
+  ["discount", "n", "sự giảm giá", "Is there a discount for students?", "Có giảm giá cho sinh viên không?", "street"],
+  ["cash", "n", "tiền mặt", "Do you take cash or card?", "Bạn nhận tiền mặt hay thẻ?", "street"],
+  ["expensive", "adj", "đắt", "That's too expensive.", "Đắt quá.", "street"],
+  ["cheap", "adj", "rẻ", "This shirt is really cheap.", "Áo này rẻ thật.", "street"],
+  ["try on", "phr v", "mặc thử", "Can I try this on?", "Tôi mặc thử cái này được không?", "street"],
+  ["size", "n", "kích cỡ", "Do you have this in a smaller size?", "Cái này có cỡ nhỏ hơn không?", "street"],
+  ["refund", "n", "sự hoàn tiền", "Can I get a refund?", "Tôi được hoàn tiền không?", "street"],
+  ["souvenir", "n", "quà lưu niệm", "I want to buy some souvenirs.", "Tôi muốn mua ít quà lưu niệm.", "street"],
+  ["to go", "phr", "mang đi", "One iced coffee to go, please.", "Cho một cà phê đá mang đi.", "street"],
+  ["for here", "phr", "dùng tại chỗ", "Is that for here or to go?", "Dùng ở đây hay mang đi ạ?", "street"],
+  ["menu", "n", "thực đơn", "Can I see the menu?", "Cho tôi xem thực đơn.", "street"],
+  ["recommend", "v", "gợi ý, giới thiệu", "What do you recommend?", "Bạn gợi ý món gì?", "street"],
+  ["bill", "n", "hóa đơn tính tiền", "Could we get the bill, please?", "Cho chúng tôi tính tiền nhé.", "street"],
+  ["spicy", "adj", "cay", "Is this dish spicy?", "Món này có cay không?", "street"],
+  ["allergic", "adj", "bị dị ứng", "I'm allergic to peanuts.", "Tôi bị dị ứng đậu phộng.", "street"],
+  ["reservation", "n", "sự đặt chỗ", "I have a reservation for two.", "Tôi có đặt bàn cho hai người.", "street"],
+  ["street food", "n", "đồ ăn đường phố", "Saigon is famous for street food.", "Sài Gòn nổi tiếng về đồ ăn đường phố.", "street"],
+  ["delivery", "n", "sự giao hàng", "Do you offer delivery?", "Bên bạn có giao hàng không?", "street"],
+  ["lost", "adj", "bị lạc", "Excuse me, I'm lost.", "Xin lỗi, tôi bị lạc.", "street"],
+  ["pharmacy", "n", "nhà thuốc", "Is there a pharmacy nearby?", "Gần đây có nhà thuốc không?", "street"],
+  ["restroom", "n", "nhà vệ sinh", "Where's the restroom?", "Nhà vệ sinh ở đâu?", "street"],
+  ["nearby", "adv", "ở gần đây", "Is there an ATM nearby?", "Gần đây có cây ATM không?", "street"],
+  ["crowded", "adj", "đông đúc", "The market is very crowded today.", "Hôm nay chợ rất đông.", "street"],
+  ["line", "n", "hàng (người xếp hàng)", "Are you in line?", "Bạn đang xếp hàng à?", "street"],
+  ["appointment", "n", "cuộc hẹn", "I have a doctor's appointment at 10.", "Tôi có hẹn bác sĩ lúc 10 giờ.", "street"],
+  ["neighborhood", "n", "khu phố", "I love this neighborhood.", "Tôi thích khu phố này.", "street"]
+];
+
+/* Mẫu câu: [nhóm, tình huống, câu tiếng Anh, nghĩa]
+   Nhóm: "street" | "office" | "casual" */
+const RAW_PHRASES = [
+  // Đường phố
+  ["street", "Hỏi đường", "Excuse me, how do I get to the train station?", "Xin lỗi, đi đến ga tàu thế nào ạ?"],
+  ["street", "Hỏi đường", "Is it far from here?", "Chỗ đó có xa đây không?"],
+  ["street", "Hỏi đường", "Is it within walking distance?", "Đi bộ tới đó được không?"],
+  ["street", "Hỏi đường", "Could you show me on the map?", "Bạn chỉ giúp tôi trên bản đồ được không?"],
+  ["street", "Hỏi đường", "It's just around the corner.", "Ngay góc đường thôi."],
+  ["street", "Gọi món", "Can I get a coffee with milk, please?", "Cho tôi một ly cà phê sữa."],
+  ["street", "Gọi món", "What's popular here?", "Ở đây món nào được gọi nhiều?"],
+  ["street", "Gọi món", "No ice, please.", "Không đá nhé."],
+  ["street", "Gọi món", "Not too spicy, please.", "Đừng cay quá nhé."],
+  ["street", "Gọi món", "Can I pay by card?", "Tôi trả bằng thẻ được không?"],
+  ["street", "Mua sắm", "How much is this?", "Cái này bao nhiêu tiền?"],
+  ["street", "Mua sắm", "Can you give me a better price?", "Bớt cho tôi chút được không?"],
+  ["street", "Mua sắm", "I'm just looking, thanks.", "Tôi chỉ xem thôi, cảm ơn."],
+  ["street", "Mua sắm", "I'll take it.", "Tôi lấy cái này."],
+  ["street", "Đi xe", "Can you take me to this address?", "Chở tôi đến địa chỉ này được không?"],
+  ["street", "Đi xe", "Please stop here.", "Dừng ở đây nhé."],
+  ["street", "Đi xe", "How long will it take?", "Đi mất bao lâu?"],
+  ["street", "Khi cần giúp", "Could you help me, please?", "Bạn giúp tôi được không?"],
+  ["street", "Khi cần giúp", "Sorry, could you say that again?", "Xin lỗi, bạn nói lại được không?"],
+  ["street", "Khi cần giúp", "Could you speak more slowly?", "Bạn nói chậm hơn được không?"],
+
+  // Văn phòng
+  ["office", "Trong cuộc họp", "Let's get started.", "Chúng ta bắt đầu nhé."],
+  ["office", "Trong cuộc họp", "Can I add something?", "Tôi bổ sung một ý được không?"],
+  ["office", "Trong cuộc họp", "Let's move on to the next point.", "Chuyển sang ý tiếp theo nhé."],
+  ["office", "Trong cuộc họp", "To sum up, we'll launch next month.", "Tóm lại, tháng sau chúng ta sẽ ra mắt."],
+  ["office", "Trong cuộc họp", "Let's take this offline.", "Việc này mình trao đổi riêng sau nhé."],
+  ["office", "Viết email", "I hope this email finds you well.", "Hy vọng anh/chị vẫn khỏe."],
+  ["office", "Viết email", "Please find the report attached.", "Báo cáo được gửi kèm, anh/chị xem giúp."],
+  ["office", "Viết email", "I'm writing to follow up on our meeting yesterday.", "Tôi viết email để trao đổi tiếp về buổi họp hôm qua."],
+  ["office", "Viết email", "Please let me know if you have any questions.", "Nếu có câu hỏi gì, anh/chị cứ cho tôi biết."],
+  ["office", "Viết email", "I look forward to hearing from you.", "Mong nhận được phản hồi của anh/chị."],
+  ["office", "Nhờ việc & báo tiến độ", "Do you have a minute?", "Bạn có rảnh một phút không?"],
+  ["office", "Nhờ việc & báo tiến độ", "Could you give me a hand with this?", "Bạn giúp tôi việc này được không?"],
+  ["office", "Nhờ việc & báo tiến độ", "I'm working on it.", "Tôi đang làm."],
+  ["office", "Nhờ việc & báo tiến độ", "I'll get back to you by the end of the day.", "Cuối ngày tôi sẽ phản hồi bạn."],
+  ["office", "Nhờ việc & báo tiến độ", "It's almost done.", "Sắp xong rồi."],
+  ["office", "Góp ý lịch sự", "I see your point, but I think we need more time.", "Tôi hiểu ý bạn, nhưng tôi nghĩ ta cần thêm thời gian."],
+  ["office", "Góp ý lịch sự", "That's a good idea.", "Ý hay đấy."],
+  ["office", "Góp ý lịch sự", "I'm not sure that will work.", "Tôi không chắc cách đó sẽ ổn."],
+  ["office", "Gọi điện thoại", "Could you hold on a moment?", "Bạn giữ máy một chút nhé?"],
+  ["office", "Gọi điện thoại", "Sorry, you're breaking up.", "Xin lỗi, tín hiệu bị chập chờn."],
+  ["office", "Gọi điện thoại", "Can I call you back later?", "Tôi gọi lại cho bạn sau được không?"],
+
+  // Câu ngắn thông dụng
+  ["casual", "Chào hỏi", "What's up?", "Dạo này sao rồi? / Chào!"],
+  ["casual", "Chào hỏi", "Not much. You?", "Cũng bình thường. Còn bạn?"],
+  ["casual", "Chào hỏi", "Long time no see!", "Lâu rồi không gặp!"],
+  ["casual", "Chào hỏi", "Take care.", "Giữ gìn sức khỏe nhé."],
+  ["casual", "Chào hỏi", "Catch you later.", "Gặp lại sau nhé."],
+  ["casual", "Phản hồi nhanh", "No worries.", "Không sao đâu."],
+  ["casual", "Phản hồi nhanh", "Sounds good.", "Được đấy / Ok."],
+  ["casual", "Phản hồi nhanh", "Gotcha.", "Hiểu rồi."],
+  ["casual", "Phản hồi nhanh", "Fair enough.", "Cũng hợp lý."],
+  ["casual", "Phản hồi nhanh", "No way!", "Không thể nào!"],
+  ["casual", "Phản hồi nhanh", "I'm down.", "Tôi tham gia / Chơi luôn."],
+  ["casual", "Tình huống", "My bad.", "Lỗi của tôi."],
+  ["casual", "Tình huống", "Hang on a sec.", "Đợi chút nhé."],
+  ["casual", "Tình huống", "It's on me.", "Để tôi trả."],
+  ["casual", "Tình huống", "I'm running late.", "Tôi đến trễ chút."]
+];
+
+/* Hội thoại: mỗi dòng [người nói, câu tiếng Anh, nghĩa].
+   Xếp xen kẽ đường phố / văn phòng để mỗi ngày đổi chủ đề. */
+const RAW_DIALOGUES = [
+  { id: "d1", cat: "street", title: "Hỏi đường đến nhà thuốc", lines: [
+    ["A", "Excuse me, is there a pharmacy near here?", "Xin lỗi, gần đây có nhà thuốc không?"],
+    ["B", "Yes. Go straight and turn left at the intersection.", "Có. Đi thẳng rồi rẽ trái ở ngã tư."],
+    ["A", "Is it far?", "Có xa không?"],
+    ["B", "No, it's about five minutes on foot. It's opposite the bank.", "Không, đi bộ khoảng năm phút. Nó ở đối diện ngân hàng."],
+    ["A", "Great, thank you so much!", "Tuyệt, cảm ơn nhiều!"],
+    ["B", "No worries.", "Không có gì."]
+  ]},
+  { id: "d2", cat: "office", title: "Mở đầu cuộc họp", lines: [
+    ["Lead", "Good morning, everyone. Let's get started.", "Chào buổi sáng mọi người. Chúng ta bắt đầu nhé."],
+    ["Mai", "Before we begin, can I add one item to the agenda?", "Trước khi bắt đầu, tôi thêm một mục vào chương trình họp được không?"],
+    ["Lead", "Sure, go ahead.", "Được, bạn nói đi."],
+    ["Mai", "The client asked to reschedule the demo to next Tuesday.", "Khách hàng muốn dời buổi demo sang thứ Ba tuần sau."],
+    ["Lead", "OK, noted. Let's discuss it at the end.", "Ok, đã ghi nhận. Mình bàn ở cuối buổi nhé."]
+  ]},
+  { id: "d3", cat: "street", title: "Gọi cà phê mang đi", lines: [
+    ["Staff", "Hi, what can I get for you?", "Chào bạn, bạn dùng gì ạ?"],
+    ["You", "Can I get an iced coffee with milk, please?", "Cho tôi một cà phê sữa đá nhé."],
+    ["Staff", "Sure. For here or to go?", "Dạ. Dùng ở đây hay mang đi ạ?"],
+    ["You", "To go, please. Can I pay by card?", "Mang đi nhé. Tôi trả bằng thẻ được không?"],
+    ["Staff", "Of course. That's 45,000 dong.", "Dạ được. Của bạn 45.000 đồng."],
+    ["You", "Here you go. Thanks!", "Đây nhé. Cảm ơn!"]
+  ]},
+  { id: "d4", cat: "office", title: "Sếp hỏi tiến độ", lines: [
+    ["Manager", "Hi Linh, do you have a minute?", "Chào Linh, em rảnh một phút không?"],
+    ["Linh", "Sure, what's up?", "Dạ được, có chuyện gì vậy anh?"],
+    ["Manager", "Any update on the sales report?", "Báo cáo doanh số có cập nhật gì chưa?"],
+    ["Linh", "I'm working on it. It's almost done.", "Em đang làm. Sắp xong rồi ạ."],
+    ["Manager", "Great. Can you send it to me by the end of the day?", "Tốt. Cuối ngày em gửi anh được không?"],
+    ["Linh", "No problem. I'll send it by 5 p.m.", "Dạ không vấn đề. Em sẽ gửi trước 5 giờ chiều."]
+  ]},
+  { id: "d5", cat: "street", title: "Mua áo ở chợ", lines: [
+    ["You", "How much is this shirt?", "Áo này bao nhiêu?"],
+    ["Seller", "It's 300,000 dong.", "300.000 đồng."],
+    ["You", "That's a bit expensive. Can you give me a better price?", "Hơi đắt. Bớt cho tôi chút được không?"],
+    ["Seller", "OK, 250,000 for you.", "Thôi, 250.000 cho bạn."],
+    ["You", "Can I try it on?", "Tôi mặc thử được không?"],
+    ["Seller", "Sure, the fitting room is over there.", "Được, phòng thử đồ ở đằng kia."],
+    ["You", "It fits well. I'll take it.", "Vừa lắm. Tôi lấy cái này."]
+  ]},
+  { id: "d6", cat: "office", title: "Xin nghỉ phép", lines: [
+    ["An", "Hi Tom, can I talk to you for a second?", "Chào Tom, tôi nói chuyện với anh một chút được không?"],
+    ["Tom", "Of course. What is it?", "Được chứ. Chuyện gì vậy?"],
+    ["An", "I'd like to take a day off next Friday for a family event.", "Tôi muốn xin nghỉ thứ Sáu tuần sau vì có việc gia đình."],
+    ["Tom", "That's fine. Who will cover your tasks?", "Được. Ai sẽ làm thay việc của bạn?"],
+    ["An", "Nam will cover for me. I'll do the handover on Thursday.", "Nam sẽ làm thay tôi. Tôi sẽ bàn giao vào thứ Năm."],
+    ["Tom", "Sounds good. Please update the team calendar.", "Ổn đấy. Nhớ cập nhật lịch của nhóm nhé."]
+  ]},
+  { id: "d7", cat: "street", title: "Đi xe công nghệ", lines: [
+    ["Driver", "Hi, are you Minh?", "Chào bạn, bạn là Minh phải không?"],
+    ["Minh", "Yes. Can you take me to Ben Thanh Market?", "Đúng rồi. Anh chở tôi đến chợ Bến Thành nhé?"],
+    ["Driver", "Sure. Traffic is heavy now, so it may take 20 minutes.", "Được. Giờ đang đông xe nên có thể mất 20 phút."],
+    ["Minh", "That's OK. Please drop me off at the main gate.", "Không sao. Anh cho tôi xuống ở cổng chính nhé."],
+    ["Driver", "Here we are.", "Tới rồi đây."],
+    ["Minh", "Thanks. Have a nice day!", "Cảm ơn anh. Chúc anh một ngày vui!"]
+  ]},
+  { id: "d8", cat: "office", title: "Gọi điện cho khách hàng", lines: [
+    ["An", "Hello, this is An from ABC Company. May I speak to Ms. Lan?", "Xin chào, tôi là An từ công ty ABC. Cho tôi gặp chị Lan được không?"],
+    ["Lan", "Speaking. How can I help you?", "Tôi đây. Tôi giúp gì được cho anh?"],
+    ["An", "I'm calling to follow up on the proposal we sent last week.", "Tôi gọi để hỏi lại về bản đề xuất chúng tôi gửi tuần trước."],
+    ["Lan", "Ah yes. We're still reviewing it. Could you give us until Friday?", "À vâng. Chúng tôi vẫn đang xem. Anh cho chúng tôi đến thứ Sáu được không?"],
+    ["An", "Of course. I'll call you back on Friday then.", "Tất nhiên rồi. Vậy thứ Sáu tôi gọi lại chị nhé."],
+    ["Lan", "Great. Thanks for calling.", "Tốt quá. Cảm ơn anh đã gọi."]
+  ]},
+  { id: "d9", cat: "street", title: "Gọi món ở nhà hàng", lines: [
+    ["Waiter", "Are you ready to order?", "Anh/chị gọi món chưa ạ?"],
+    ["You", "Yes. What do you recommend?", "Rồi. Bạn gợi ý món gì?"],
+    ["Waiter", "Our beef noodle soup is very popular.", "Phở bò bên em được gọi nhiều lắm."],
+    ["You", "Is it spicy?", "Có cay không?"],
+    ["Waiter", "No, but you can add chili if you like.", "Không ạ, nhưng anh/chị có thể thêm ớt nếu thích."],
+    ["You", "Great, I'll have that. By the way, I'm allergic to peanuts.", "Tuyệt, cho tôi món đó. À, tôi bị dị ứng đậu phộng nhé."],
+    ["Waiter", "No problem. I'll let the kitchen know.", "Dạ không sao. Em sẽ báo bếp."]
+  ]},
+  { id: "d10", cat: "office", title: "Góp ý trong cuộc họp", lines: [
+    ["Huy", "I think we should launch the app next month.", "Tôi nghĩ tháng sau mình nên ra mắt ứng dụng."],
+    ["Vy", "I see your point, but I'm not sure we're ready.", "Tôi hiểu ý anh, nhưng tôi không chắc mình đã sẵn sàng."],
+    ["Huy", "Why do you say that?", "Sao chị nói vậy?"],
+    ["Vy", "We're a bit behind schedule, and testing isn't finished.", "Mình đang hơi chậm tiến độ, và việc kiểm thử chưa xong."],
+    ["Huy", "Fair enough. What if we launch in two months?", "Cũng hợp lý. Vậy nếu hai tháng nữa ra mắt thì sao?"],
+    ["Vy", "That sounds more realistic.", "Nghe thực tế hơn đấy."]
+  ]},
+  { id: "d11", cat: "street", title: "Gặp lại bạn cũ", lines: [
+    ["Ken", "Hey, long time no see! What's up?", "Ê, lâu rồi không gặp! Dạo này sao rồi?"],
+    ["Ha", "Not much. Just busy with work. You?", "Cũng bình thường. Bận việc thôi. Còn ông?"],
+    ["Ken", "Same here. Want to grab a coffee this weekend?", "Tôi cũng vậy. Cuối tuần đi cà phê không?"],
+    ["Ha", "I'm down. Saturday afternoon?", "Đi luôn. Chiều thứ Bảy nhé?"],
+    ["Ken", "Sounds good. See you then!", "Ok. Gặp lúc đó nhé!"],
+    ["Ha", "Catch you later!", "Gặp sau nhé!"]
+  ]},
+  { id: "d12", cat: "office", title: "Làm quen đồng nghiệp mới", lines: [
+    ["Hoa", "Hi, you must be our new colleague. I'm Hoa.", "Chào bạn, chắc bạn là đồng nghiệp mới. Mình là Hoa."],
+    ["Duc", "Nice to meet you, Hoa. I'm Duc. I just joined the marketing department.", "Rất vui được gặp chị Hoa. Em là Đức, em mới vào phòng marketing."],
+    ["Hoa", "Welcome! If you need anything, just let me know.", "Chào mừng em! Cần gì cứ nói chị nhé."],
+    ["Duc", "Thanks. Where can I find the printer?", "Cảm ơn chị. Máy in ở đâu vậy chị?"],
+    ["Hoa", "It's next to the meeting room. Want to grab lunch together later?", "Cạnh phòng họp đó. Lát nữa đi ăn trưa chung không?"],
+    ["Duc", "Sure, that'd be great.", "Dạ được, vậy thì tốt quá."]
+  ]}
+];
